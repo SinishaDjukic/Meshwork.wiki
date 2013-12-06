@@ -15,7 +15,7 @@
 * Cannot compile against latest Cosa sources
 
 # TODO
-* Direct, Routed and Flood modes on NRF24L01+ with several nodes
+* Direct, Routed and Flood modes on NRF24L01+ with more than two nodes
 * Check performance and timeouts while sending and replying to messages
 * Fully implement Persistent and Caching route providers
 * Allow for intercepting flood messages on system ports and responding upon application's consent
@@ -24,5 +24,8 @@
 * Improve and cleanup traces
 * Improve documentation, comments, double-check .h define naming scheme
 * Add more example sketches (minimalistic sender, low-power wakeup template sketch, etc.)
+* Low-power sketch battery testing (goal: less than 5uA @ 3V cell)
 * Sanity checks for message and structure lengths
 * Test with other RF chips (most likely RF Link Kits at first)
+* Continue Network Management Layer (L4) design and implementation
+* Design and implement serial API for a gateway node
