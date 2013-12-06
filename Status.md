@@ -7,8 +7,12 @@
 * Minimalistic receiver sketch with serial support
 * Serial console sketch for manual testing (big, but still fits 32K)
 
-# Tested
+# Tested and Verified to be Working
 * Direct, Routed and Flood modes on NRF24L01+ with two nodes
+* Returning ACK payload
+
+# Not Working
+* Cannot compile against latest Cosa sources
 
 # TODO
 * Direct, Routed and Flood modes on NRF24L01+ with several nodes
