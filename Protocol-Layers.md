@@ -3,8 +3,9 @@ Meshwork follows the layered [OSI model](http://en.wikipedia.org/wiki/OSI_model)
 
 ### L1: Physical Layer
 * The PHY layer is implemented in Cosa within `Wireless::Driver` implementations for each supported chip
-* Defines medium properties, frequency, modulation, bitrate(s), CRC
-* Depending on the implementation it might be reliable (with PHY/RF-based ACK) or unreliable (send-and-forget)
+* Defines medium properties, frequency, modulation, bitrate
+* Optional message CRC support
+* Depending on the implementation it might be reliable (with PHY-based ACK) or unreliable (send-and-forget)
 * Depending on the implementation this layer may implement “listen before talking” within the driver or within the chip
 * Automatic retry may be implemented within the driver or the chip, though Meshwork also allows implements retry on a higher level
 
@@ -17,9 +18,9 @@ Meshwork follows the layered [OSI model](http://en.wikipedia.org/wiki/OSI_model)
     * Destination Node Port (used to differentiate between application and system messages)
     * L2 Payload
 * L2 provides the following functions:
-    * Send + RF ACK (optional)
-    * Receive + RF ACK (optional)
-    * Broadcast
+    * Send + ACK (optional)
+    * Receive + ACK (optional)
+    * Broadcast (no ACK)
 
 Payload structure:
 
@@ -34,8 +35,26 @@ Payload structure:
     * Routing Path
 * Provides new functions:
     * Send a Direct message from source node to destination node
-    * Send Routed message using a known path (intermediate hops)
+    * Send Routed message using a known route (intermediate hops)
     * Send a message using the Flood mechanism, which discovers a path to the destination mode automatically
     * Send back a routed ACK (optionally with payload) to the source node
     * Automatic message rerouting on qualified nodes
-    * Automatic flood rebroadcasting on qualified nodes
+    * Automatic flood message rebroadcasting on qualified nodes
+
+Payload structure:
+
+    `Nwk ID | Dst ID | Dst Port | L2 Payload`
+    `L2 Payload = Seq | Nwk Ctrl | Delivery Info | L3 Payload`
+    `Seq = Sequence Number`
+    `Nwk Ctrl = Direct OR Routed OR Flood | ACK Flag
+    `Delivery Info = Direct Info OR Routed Info OR Flood Info`
+    `Direct Info = (empty/none)`
+    `Route Info = Node Count X | Node 1 | … | Node X | Breadcrumb Bitfield`
+    `Exploratory Info = Discovered Node Count X | Src ID | … | Dst ID`
+
+
+`Nwk Ctrl` (network control) defines how a message should be delivered based on the following routing modes:
+* Direct: classical “in sight” delivery from Src to Dst
+* Routed: specifies all nodes (correctly ordered) to be used as a delivery route between Src and Dst
+* Flood: specifies only Src and Dst nodes, and sends the message as broadcast
+* ACK: a bitflag defining a network-level ACK message for the above modes, sent out by the Dst node
