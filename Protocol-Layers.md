@@ -55,7 +55,7 @@ Payload structure:
     Nwk Ctrl = Direct OR Routed OR Flood | ACK Flag
     Delivery Info = Direct Info OR Routed Info OR Flood Info
     Direct Info = (empty/none)
-    Route Info = Node Count X | Node 1 | … | Node X | Breadcrumb Bitfield
+    Route Info = Node Count X | Src ID | Node 1 | … | Node X | Dst ID | Breadcrumb Bitfield
     Exploratory Info = Discovered Node Count X | Src ID | … | Dst ID
 
 
@@ -123,3 +123,4 @@ Example of flood delivery:
 
     (4) Singlecast ACK:
     0xC05A | 0x00 | 0x00 | Routed + ACK | 1 | 0x01 | 0x02 | 0x05 | 1 | L3 ACK Payload
+
