@@ -93,13 +93,13 @@ A routed message and ACK follows with one intermediate node with ID 0x02:
     0xC05A | 0x02 | 0x00 | Routed | 1 | 0x01 | 0x02 | 0x05 | 0 | L3 Payload
 
     (2) Singlecast:
-    0xC05A | 0x05 | 0x00 | Routed | 1 | 0x01 | 0x02 | 0x05 | 2 | L3 Payload
+    0xC05A | 0x05 | 0x00 | Routed | 1 | 0x01 | 0x02 | 0x05 | 1 | L3 Payload
 
     (3) Singlecast ACK:
     0xC05A | 0x02 | 0x00 | Routed + ACK | 1 | 0x01 | 0x02 | 0x05 | 0 | L3 ACK Payload
 
     (4) Singlecast ACK:
-    0xC05A | 0x01 | 0x00 | Routed + ACK | 1 | 0x01 | 0x02 | 0x05 | 2 | L3 ACK Payload
+    0xC05A | 0x01 | 0x00 | Routed + ACK | 1 | 0x01 | 0x02 | 0x05 | 1 | L3 ACK Payload
 
 ### L3: Flood Mode
 * Flood Mode allows the sender to not specify the exact routing path and let the listening and routing nodes help it resolve the route. The actual resolution is based on network "flooding", i.e. the routing nodes re-transmit the message further until it reaches the destination. The ultimate receiver then sends a Routed ACK using the route from the received flood message
@@ -116,10 +116,10 @@ Example of flood delivery:
     0xC05A | 0x00 | 0x00 | Flood | 0 | 0x01 | 0x05 | L3 Payload
 
     (2) Broadcast:
-    0xC05A | 0x00 | 0x00 | Flood | 1 | 0x01 | 0x02 | 0x05 | DataL3
+    0xC05A | 0x00 | 0x00 | Flood | 1 | 0x01 | 0x02 | 0x05 | L3 Payload
 
     (3) Singlecast ACK:
-    0xC05A | 0x02 | 0x00 | Routed + ACK | 1 | 0x01 | 0x02 | 0x05 | DataL3
+    0xC05A | 0x02 | 0x00 | Routed + ACK | 1 | 0x01 | 0x02 | 0x05 | 0 | L3 ACK Payload
 
     (4) Singlecast ACK:
-    0xC05A | 0x00 | 0x00 | Routed + ACK | 1 | 0x01 | 0x02 | 0x05 | DataL3
+    0xC05A | 0x00 | 0x00 | Routed + ACK | 1 | 0x01 | 0x02 | 0x05 | 1 | L3 ACK Payload
