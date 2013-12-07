@@ -73,7 +73,7 @@ Payload structure:
 
 In the below example we have Src ID 0x01 and Dst ID 0x05 exchanging one message and one ACK:
 
-![Direct Message](https://raw.github.com/wiki/SinishaDjukic/Meshwork/Documentation/Wiki/ProtocolLayers/Direct_01.png)
+![Direct](../blob/master/Documentation/Wiki/ProtocolLayers/Direct_01.png?raw=true)
 
     (1) Singlecast:
     0xCO5A | 0x05 | 0x00 | Direct | L3 Payload
@@ -87,7 +87,7 @@ In the below example we have Src ID 0x01 and Dst ID 0x05 exchanging one message 
 
 A routed message and ACK follows with one intermediate node with ID 0x02:
 
-![Routed Message](https://raw.github.com/wiki/SinishaDjukic/Meshwork/Documentation/Wiki/ProtocolLayers/Routed_01.png)
+![Routed](../blob/master/Documentation/Wiki/ProtocolLayers/Routed_01.png?raw=true)
 
     (1) Singlecast:
     0xC05A | 0x02 | 0x00 | Routed | 1 | 0x01 | 0x02 | 0x05 | 0 | L3 Payload
