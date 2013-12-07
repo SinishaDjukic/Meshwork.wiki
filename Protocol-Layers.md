@@ -100,3 +100,26 @@ A routed message and ACK follows with one intermediate node with ID 0x02:
 
     (4) Singlecast ACK:
     0xC05A | 0x01 | 0x00 | Routed + ACK | 1 | 0x01 | 0x02 | 0x05 | 2 | L3 ACK Payload
+
+### L3: Flood Mode
+* Flood Mode allows the sender to not specify the exact routing path and let the listening and routing nodes help it resolve the route. The actual resolution is based on network "flooding", i.e. the routing nodes re-transmit the message further until it reaches the destination. The ultimate receiver then sends a Routed ACK using the route from the received flood message
+* In order to avoid endless loops and duplicate re-transmissions every time a message is re-transmitted the intermediate node appends itself to the end of the routing list in the message (right before the Dst ID). The maximum number of intermediate nodes (excluding Src and Dst) is 8 (eight)
+* In the direction from the sender to the destination the broadcast method is used, since the route is unknown. The sender is not guaranteed to receive a network-level ACK and should instead listen for an ACK with a timeout before considering it failed
+* There may be multiple ACKs generated from Dst, each with a different route. These paths can be stored to improve the network robustness
+* It is possible to send the L3 Payload with the original flood message (as in the example below), but that also means more RF load for the entire network. Instead, the current implementation first sends an empty (NOP) Flood message first and waits for an ACK from which to extract a valid route; then, it sends a Routed message with the discovered route, and waits for another ACK. This approach reduces the transmission times on all nodes across the network due to the smaller amount of data in the first step, and may be significant for larger networks
+
+Example of flood delivery:
+
+![Flood](../blob/master/Documentation/Wiki/ProtocolLayers/Flood_01.png?raw=true)
+
+    (1) Broadcast:
+    0xC05A | 0x00 | 0x00 | Flood | 0 | 0x01 | 0x05 | L3 Payload
+
+    (2) Broadcast:
+    0xC05A | 0x00 | 0x00 | Flood | 1 | 0x01 | 0x02 | 0x05 | DataL3
+
+    (3) Singlecast ACK:
+    0xC05A | 0x02 | 0x00 | Routed + ACK | 1 | 0x01 | 0x02 | 0x05 | DataL3
+
+    (4) Singlecast ACK:
+    0xC05A | 0x00 | 0x00 | Routed + ACK | 1 | 0x01 | 0x02 | 0x05 | DataL3
