@@ -82,7 +82,7 @@ In the below example we have Src ID 0x01 and Dst ID 0x05 exchanging one message 
     0xCO5A | 0x01 | 0x00 | Direct + ACK | L3 ACK Payload
 
 ### L3: Routed Mode
-* Routing requires that the entire path/route of intermediate nodes is included in the Routing Info, as well as the source and destination nodes
+* Routing requires that the entire path/route of intermediate nodes is included in the Routing Info, as well as the source and destination nodes. Any intermediate hop, as well as the receiver, can also use container received route for maintenance purposes (e.g. update its routing table)
 * Routed messages are always sent as singlecast
 
 A routed message and ACK follows with one intermediate node with ID 0x02:
