@@ -44,6 +44,7 @@ Message parameters:
     * Automatic flood message rebroadcasting on qualified nodes
 
 Payload structure:
+
     L2 Payload = Seq | Nwk Ctrl | Delivery Info | L3 Payload
     Seq = Sequence Number
     Nwk Ctrl = Direct OR Routed OR Flood | ACK Flag
