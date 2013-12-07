@@ -1,4 +1,4 @@
-# Implemented
+### Implemented
 * Direct, Routed (up to 8 hops, excluding src and dst) and Flood modes
 * Network-level ACK (regardless of whether RF-level ACK is supported by the driver)
 * ACK payload can be sent by the receiver
@@ -7,14 +7,14 @@
 * Minimalistic receiver sketch with serial support
 * Serial console sketch for manual testing (big, but still fits 32K)
 
-# Tested and Verified to be Working
+### Tested and Verified to be Working
 * Direct, Routed and Flood modes on NRF24L01+ with two nodes
 * Returning ACK payload
 
-# Not Working
+### Not Working
 * Cannot compile against latest Cosa sources
 
-# TODO
+### TODO
 * Direct, Routed and Flood modes on NRF24L01+ with more than two nodes
 * Check performance and timeouts while sending and replying to messages
 * Fully implement Persistent and Caching route providers
