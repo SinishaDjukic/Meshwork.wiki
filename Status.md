@@ -19,6 +19,7 @@
 * Check performance and timeouts while sending and replying to messages
 * Fully implement Persistent and Caching route providers
 * Allow for intercepting flood messages on system ports and responding upon application's consent
+* Implement a flood handling shortcut on routing nodes: if a router already knows the correct route it could "fake" an ACK instead of the Dst node, and fill out the route itself. The potential drawback is that such a stored route may not be valid anymore
 * Discard LineReader.h in favor of Cosa's new equivalent
 * Cleanup TODOs in the code
 * Improve and cleanup traces
