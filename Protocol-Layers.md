@@ -106,7 +106,7 @@ A routed message and ACK follows with one intermediate node with ID 0x02:
 * In order to avoid endless loops and duplicate re-transmissions every time a message is re-transmitted the intermediate node appends itself to the end of the routing list in the message (right before the Flood Dst ID). The maximum number of intermediate nodes (excluding Flood Src and Flood Dst) is 8 (eight)
 * In the direction from the sender to the destination the broadcast method is used, since the route is unknown. The sender is not guaranteed to receive a network-level ACK and should instead listen for an ACK with a timeout before considering it failed
 * There may be multiple ACKs generated from Flood Dst, each with a different route. These paths can be stored to improve the network robustness
-* It is possible to send the L3 Payload with the original flood message (as in the example below), but that also means more RF load for the entire network. Instead, the current implementation first sends an empty (NOP) Flood message first and waits for an ACK from which to extract a valid route; then, it sends a Routed message with the discovered route, and waits for another ACK. This approach reduces the transmission times on all nodes across the network due to the smaller amount of data in the first step, and may be significant for larger networks
+* It is possible to send the L3 Payload with the original flood message (as in the example below), but that also means more RF load for the entire network. Instead, the current implementation first sends an empty (NOP) Flood message first and waits for an ACK from which to extract a valid route; then, it sends a Routed message with the discovered route, and waits for another ACK. This approach reduces the transmission times on all nodes across the network due to the smaller amount of data in the first step, and may be significant for larger networks. This approach also avoids the risk of delivering one and the same payload to the destination more than once (via different routes)
 
 Example of flood delivery:
 
@@ -129,3 +129,13 @@ The flexibility of Flood mode ACK handling also allows us to extend its usage to
     0xC05A | 0xF0 | 0x00 | Flood | 0 | 0x01 | 0xFF | L3 Payload
 
 As with the standard Flood delivery the intermediate nodes insert their IDs just before Flood Dst ID 0xFF and the flow process continues until it reaches a node, which can handle the request designated for Dst Port 0xFE. The handling node sends back a Routed ACK, but fills in the Routed Dst ID with its own node ID.
+
+### L3: Routed vs Flood Mode
+* Differences:
+    * In case of Routed mode the route is known in advance, and carried in the Routed Info field, whereas in Flood only the Src and Dst nodes are filled out and the node list is expanded as we go (each traversed node adds itself to the list right before the Flood Dst node)
+    * In case of Routed mode we use Singlecast to send out and forward a message, whereas in Flood we use a Broadcast
+    * In case of Routed Mode we can expect an ACK, but this is not guaranteed with Flood
+* Similarities:
+    * In both modes the ACK is delivered as Singlecast, not Broadcast
+    * Respective Info fields always contain at least the Src and Dst nodes
+    * The node list in both directions (send and ACK) is maintained in its original order (from Src to Dst)
