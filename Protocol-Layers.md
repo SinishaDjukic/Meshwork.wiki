@@ -72,7 +72,7 @@ Payload structure:
 
 In the below example we have Src ID 0x01 and Dst ID 0x05 exchanging one message and one ACK:
 
-![Direct Message](https://raw.github.com/wiki/SinishaDjukic/Meshwork/Direct_01.png)
+![Direct Message](https://raw.github.com/wiki/SinishaDjukic/Meshwork/Documentation/Wiki/ProtocolLayer/Direct_01.png)
 
     (1) Singlecast:
     0xCO5A | 0x05 | 0x00 | Direct | L3 Payload
