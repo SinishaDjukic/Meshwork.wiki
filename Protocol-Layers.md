@@ -69,6 +69,7 @@ Payload structure:
 * If Src and Dst are within direct range the sender may decide to use Direct delivery
 * In this mode Direct Info is currently defined as empty (no bytes) as no additional network control information is needed
 * A message is sent from Src to Dst, and Dst replies with an ACK
+* Direct mode can also be used for broadcast messages, which will be handled only within direct range (no routing). In this case Dst ID is set to 0xFF and no ACK is expected
 
 In the below example we have Src ID 0x01 and Dst ID 0x05 exchanging one message and one ACK:
 
@@ -78,5 +79,24 @@ In the below example we have Src ID 0x01 and Dst ID 0x05 exchanging one message 
     0xCO5A | 0x05 | 0x00 | Direct | L3 Payload
 
     (2) Singlecast ACK:
-    0xCO5A | 0x01 | 0x00 | Direct + ACK | L3 Payload (ACK data)
+    0xCO5A | 0x01 | 0x00 | Direct + ACK | L3 ACK Payload
 
+### L3: Routed Mode
+* Routing requires that the entire path/route of intermediate nodes is included in the Routing Info, as well as the source and destination nodes
+* Routed messages are always sent as singlecast
+
+A routed message and ACK follows with one intermediate node with ID 0x02:
+
+![Routed Message](https://raw.github.com/wiki/SinishaDjukic/Meshwork/Documentation/Wiki/ProtocolLayers/Routed_01.png)
+
+    (1) Singlecast:
+    0xC05A | 0x02 | 0x00 | Routed | 3 | 0x01 | 0x02 | 0x05 | L3 Payload
+
+    (2) Singlecast:
+    0xC05A | 0x05 | 0x00 | Routed | 3 | 0x01 | 0x02 | 0x05 | L3 Payload
+
+    (3) Singlecast ACK:
+    0xC05A | 0x02 | 0x00 | Routed + ACK | 3 | 0x01 | 0x02 | 0x05 | L3 ACK Payload
+
+    (4) Singlecast ACK:
+    0xC05A | 0x01 | 0x00 | Routed + ACK | 3 | 0x01 | 0x02 | 0x05 | L3 ACK Payload
