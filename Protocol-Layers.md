@@ -22,9 +22,11 @@ Meshwork follows the layered [OSI model](http://en.wikipedia.org/wiki/OSI_model)
     * Receive + ACK (optional)
     * Broadcast (no ACK)
 
-Payload structure:
-
-    Nwk ID | Dst ID | Dst Port | L2 Payload
+Message parameters:
+* Nwk ID: network identifier
+* Dst ID: destination node (for singlecast) or 0xFF (for broadcast)
+* Dst Port: destination port
+* L2 Payload: L2 byte payload
 
 ### L3: Network Layer
 * Adds network routing and mesh capabilities based on L2
@@ -42,8 +44,6 @@ Payload structure:
     * Automatic flood message rebroadcasting on qualified nodes
 
 Payload structure:
-
-    Nwk ID | Dst ID | Dst Port | L2 Payload
     L2 Payload = Seq | Nwk Ctrl | Delivery Info | L3 Payload
     Seq = Sequence Number
     Nwk Ctrl = Direct OR Routed OR Flood | ACK Flag
