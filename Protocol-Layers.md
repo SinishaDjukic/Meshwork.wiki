@@ -76,5 +76,5 @@ In the below example we have Src ID 0x01 and Dst ID 0x05 exchanging one message 
     0xCO5A | 0x05 | 0x00 | Direct | L3 Payload
 
     (2) Singlecast ACK:
-    0xCO5A | 0x00 | 0x00 | Direct + ACK | L3 Payload
+    0xCO5A | 0x01 | 0x00 | Direct + ACK | L3 Payload (ACK data)
 
