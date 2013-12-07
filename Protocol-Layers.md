@@ -24,7 +24,7 @@ Meshwork follows the layered [OSI model](http://en.wikipedia.org/wiki/OSI_model)
 
 Payload structure:
 
-    `Nwk ID | Dst ID | Dst Port | L2 Payload`
+    Nwk ID | Dst ID | Dst Port | L2 Payload
 
 ### L3: Network Layer
 * Adds network routing and mesh capabilities based on L2
@@ -43,18 +43,18 @@ Payload structure:
 
 Payload structure:
 
-    `Nwk ID | Dst ID | Dst Port | L2 Payload`
-    `L2 Payload = Seq | Nwk Ctrl | Delivery Info | L3 Payload`
-    `Seq = Sequence Number`
-    `Nwk Ctrl = Direct OR Routed OR Flood | ACK Flag
-    `Delivery Info = Direct Info OR Routed Info OR Flood Info`
-    `Direct Info = (empty/none)`
-    `Route Info = Node Count X | Node 1 | … | Node X | Breadcrumb Bitfield`
-    `Exploratory Info = Discovered Node Count X | Src ID | … | Dst ID`
+    Nwk ID | Dst ID | Dst Port | L2 Payload
+    L2 Payload = Seq | Nwk Ctrl | Delivery Info | L3 Payload
+    Seq = Sequence Number
+    Nwk Ctrl = Direct OR Routed OR Flood | ACK Flag
+    Delivery Info = Direct Info OR Routed Info OR Flood Info
+    Direct Info = (empty/none)
+    Route Info = Node Count X | Node 1 | … | Node X | Breadcrumb Bitfield
+    Exploratory Info = Discovered Node Count X | Src ID | … | Dst ID
 
 
 `Nwk Ctrl` (network control) defines how a message should be delivered based on the following routing modes:
 * Direct: classical “in sight” delivery from Src to Dst
-* Routed: specifies all nodes (correctly ordered) to be used as a delivery route between Src and Dst
+* Routed: specifies all nodes (ordered) to be used as a delivery route between Src and Dst
 * Flood: specifies only Src and Dst nodes, and sends the message as broadcast
-* ACK: a bitflag defining a network-level ACK message for the above modes, sent out by the Dst node
+* ACK: a bitflag defining a network-level ACK message for the above modes. ACK messages are created by the Dst node and sent back to Dst. When delivering Direct ACK the message is sent as a direct singlecast. For Routed ACK the entire route and order or nodes is preserved as in the original singlecast, but the intermediate hops resend the message to the next hop in the route in the reverse order (from Dst to Src). An ACK for the Flood delivery is always sent as a Routed ACK by using the route from the flood discovery
