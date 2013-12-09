@@ -201,3 +201,6 @@ As with the standard Flood delivery the intermediate nodes insert their IDs just
 * Dst Port 0xFF is used for NOP
 
 Note that it is possible to use Meshwork without the L4 layer, if network management functionality is not required (or doesn't fit the MCU). In such case the network setup is done statically within the code and all mesh capabilities of the network are still preserved and utilized.
+
+### L4: Add Mode Sequence Example
+![Add Mode Sequence ](../blob/master/Documentation/Wiki/ProtocolLayers/SEQ_AddMode_01.png?raw=true)
