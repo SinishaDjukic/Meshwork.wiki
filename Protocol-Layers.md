@@ -139,3 +139,25 @@ As with the standard Flood delivery the intermediate nodes insert their IDs just
     * In both modes the ACK is delivered as Singlecast, not Broadcast
     * Respective Info fields always contain at least the Src and Dst nodes
     * The node list in both directions (send and ACK) is maintained in its original order (from Src to Dst)
+
+## L4: Network Management Layer
+* Work in progress!
+* Adds network management capabilities, such as:
+    * Network discovery
+    * Network services
+    * Adding and removing nodes to/from a network
+    * Node enumeration, discovery and rediscovery
+* The current design does not require a well-known centralized "network controller:, but rather uses the concept of services (combined with Flood delivery) to discover a node, which is able to provide the needed management functionality. Thus, network management can be carried out by multiple nodes in a distributed manner, while any possible synchronization between those management nodes (if needed) is carried out on higher levels of the stack
+* Definition of Network Services is based on the Dst Port for any message sent. The L3 Payload of a message is specific to the target service itself, but advertising the service on the port level, which is already available on L2, allows us to have simple and efficient routing implementations, and to intercept service calls without the need for parsing these messages within the routing nodes
+* Below are some service definitions and their respective ports:
+
+| Port | Broadcast | Singlecast | Service | Description |
+| :--- | :-------: | :--------: | :------ | :---------- |
+| 0xFF | Yes | Yes | NOP | No Operation service. Acts as a ping and expects an ACK on the same port from the destination node |
+| 0xFE | Yes | Yes | Network Info Request | Requests network information (available nodes, etc.) |
+| 0xFD | Yes | No | Add Mode Announce | Sent periodically by a node capable of adding new nodes |
+| 0xFC | No | Yes | Add Mode Request | Sent by a device that would like to be included |
+| 0xFB | Yes | No | Remove Mode Announce | Sent periodically by a node capable of removing nodes |
+| 0xFA | No | Yes | Remove Mode Request | Sent by a device that would like to be removed |
+| 0x64 - 0xF9 | - | - | - | Reserved for future usage |
+| 0x00 - 0x63 | Yes | Yes | Application Service | 3rd-party application message ports (128 total) |
