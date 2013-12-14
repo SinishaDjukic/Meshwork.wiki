@@ -30,6 +30,6 @@
 * Sanity checks for message and structure lengths
 * Test with other RF chips (first RF Link Kits, then TI CC1101)
 * Continue Network Management Layer (L4) design and implementation
-* Design and implement serial API for a Mesh.h layer
-* Design and implement serial API for a controller node
-* Design and implement CPP and serial API for a sniffer node
+* Design and implement serial API for a Mesh.h layer, including a PC test UI
+* Design and implement serial API for a controller node, including a PC test UI
+* Design and implement CPP and serial API for a sniffer node, including a PC test UI
