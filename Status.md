@@ -16,21 +16,24 @@
 * Cannot compile against latest Cosa sources
 
 ### TODO
+#### High Prio
 * Test Routed and Flood modes on NRF24L01+ with more than two nodes
 * Check performance and timeouts while sending and replying to messages
+* Implement PC test UI for L3 Serial API
+#### Medium Prio
 * Fully implement Persistent and Caching route providers
 * Allow service discovery based on Flood Dst ID 0xFF and ability to handle such an ACK by the sender (Flood Dst ID would be different than the Routed Dst ID in the ACK)
 * Allow for intercepting flood messages on system ports and responding upon application's consent
+* Low-power sketch battery testing (goal: less than 5uA @ 3V cell)
+* Design and implement L3 Serial API for a sniffer node
+* Implement PC test UI for a sniffer node
+#### Low Prio
 * Implement a flood handling shortcut on routing nodes: if a router already knows the correct route it could "fake" an ACK instead of the Dst node, and fill out the route itself. The potential drawback is that such a stored route may not be valid anymore
 * Discard LineReader.h in favor of Cosa's new equivalent
 * Cleanup TODOs in the code
 * Improve and cleanup traces
 * Improve documentation, comments, double-check .h define naming scheme
 * Add more example sketches (minimalistic sender, low-power wakeup template sketch, etc.)
-* Low-power sketch battery testing (goal: less than 5uA @ 3V cell)
 * Sanity checks for message and structure lengths
 * Test with other RF chips (first RF Link Kits, then TI CC1101)
 * Continue Network Management Layer (L4) design and implementation
-* Implement PC test UI for L3 Serial API
-* Design and implement L3 Serial API for a sniffer node
-* Implement PC test UI for a sniffer node
