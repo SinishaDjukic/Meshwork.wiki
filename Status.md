@@ -6,7 +6,7 @@
 * Configurable timeouts and retries
 * Minimalistic receiver sketch with serial support
 * Serial console sketch for manual testing (big, but still fits 32K)
-* Design and implement serial API for a Mesh.h layer
+* Design and implement L3 Serial API
 
 ### Tested and Verified to be Working
 * Direct, Routed and Flood modes on NRF24L01+ with two nodes
