@@ -6,6 +6,7 @@
 * Configurable timeouts and retries
 * Minimalistic receiver sketch with serial support
 * Serial console sketch for manual testing (big, but still fits 32K)
+* Design and implement serial API for a Mesh.h layer
 
 ### Tested and Verified to be Working
 * Direct, Routed and Flood modes on NRF24L01+ with two nodes
@@ -30,6 +31,6 @@
 * Sanity checks for message and structure lengths
 * Test with other RF chips (first RF Link Kits, then TI CC1101)
 * Continue Network Management Layer (L4) design and implementation
-* Design and implement serial API for a Mesh.h layer, including a PC test UI
-* Design and implement serial API for a controller node, including a PC test UI
-* Design and implement CPP and serial API for a sniffer node, including a PC test UI
+* Implement PC test UI for L3 Serial API
+* Design and implement L3 Serial API for a sniffer node
+* Implement PC test UI for a sniffer node
