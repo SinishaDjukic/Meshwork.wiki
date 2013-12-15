@@ -24,7 +24,6 @@
 #### Medium Prio
 * Fully implement Persistent and Caching route providers
 * Allow service discovery based on Flood Dst ID 0xFF and ability to handle such an ACK by the sender (Flood Dst ID would be different than the Routed Dst ID in the ACK)
-* Allow for intercepting flood messages on system ports and responding upon application's consent
 * Low-power sketch battery testing (goal: less than 5uA @ 3V cell)
 * Design and implement L3 Serial API for a sniffer node (may not be possible for all Wireless::Driver implementations)
 * Implement PC test UI for a sniffer node
