@@ -25,8 +25,8 @@
 * Fully implement Persistent and Caching route providers
 * Allow service discovery based on Flood Dst ID 0xFF and ability to handle such an ACK by the sender (Flood Dst ID would be different than the Routed Dst ID in the ACK)
 * Low-power sketch battery testing (goal: less than 5uA @ 3V cell)
-* Design and implement L3 Serial API for a sniffer node (may not be possible for all Wireless::Driver implementations)
-* Implement PC test UI for a sniffer node
+* Design and implement L3 Serial API for a sniffer node (may not be possible for all Wireless::Driver implementations and may require their modification)
+* Implement PC test UI for L3 sniffer node
 
 #### Low Prio
 * Implement a flood handling shortcut on routing nodes: if a router already knows the correct route it could "fake" an ACK instead of the Dst node, and fill out the route itself. The potential drawback is that such a stored route may not be valid anymore
