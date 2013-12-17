@@ -6,7 +6,7 @@ The current focus of the project is on Atmel-based MCUs (like ATmega328 and othe
 Meshwork is designed and implemented on top of an absolutely fantabulous [Cosa](https://github.com/mikaelpatel/Cosa) project by Mikael Patel. Cosa is a fully object-oriented and highly-optimized replacement of the standard Arduino core library, and something that Arduino should have evolved into by now after so many years of development. Cosa provides a very good abstraction for wireless drivers, and several ready-to-use implementations, with which Meshwork should be compatible (NFR24L01+, CC1101, RF Link Kits).
 
 ### Design
-For detailed project design visit the [[Protocol Layers|Protocol Layers]] page.
+For detailed project design visit the [[Protocol Layers|Protocol Layers]] and [[Serial API|Serial API]] pages.
 
 ### Status
 Detailed project status, accomplishments and a TODO list is tracked in the [[Status|Status]] page.
