@@ -7,6 +7,7 @@
 * Minimalistic receiver sketch with serial support
 * Serial console sketch for manual testing (big, but still fits 32K)
 * Design and implement L3 Serial API
+* Refactor namespaces and folders to make a cleared distinction of layers
 
 ### Tested and Verified to be Working
 * Direct, Routed and Flood modes on NRF24L01+ with two nodes
