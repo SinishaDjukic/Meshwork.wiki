@@ -33,7 +33,7 @@
 * Discard LineReader.h in favor of Cosa's new equivalent
 * Cleanup TODOs in the code
 * Improve and cleanup traces
-* Improve documentation, comments, double-check .h define naming scheme
+* Improve documentation and comments
 * Add more example sketches (minimalistic sender, low-power wakeup template sketch, etc.)
 * Sanity checks for message and structure lengths
 * Test with other RF chips (first RF Link Kits, then TI CC1101)
