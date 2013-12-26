@@ -14,7 +14,7 @@
 * Returning ACK payload
 
 ### Not Working
-* Cannot compile against latest Cosa sources
+...
 
 ### TODO
 #### High Prio
