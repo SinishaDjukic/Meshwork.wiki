@@ -6,7 +6,7 @@
 * Configurable timeouts and retries
 * Minimalistic receiver sketch with serial support
 * Serial console sketch for manual testing (big, but still fits 32K)
-* Design and implement L3 Serial API
+* Design and implement L3 NetworkSerial API
 * Refactor namespaces and folders to make a clearer distinction of protocol layers; make it easier to choose a functionality subset for a given deployment
 
 ### Tested and Verified to be Working
@@ -20,13 +20,15 @@
 #### High Prio
 * Test Routed and Flood modes on NRF24L01+ with more than two nodes
 * Check performance and timeouts while sending and replying to messages
-* Implement PC test UI for L3 Serial API
+* Implement PC Host UI for L3 NetworkSerial API
+* Implement PC Host UI for L4 ControllerBaseSerial API
+* Implement PC Host UI for L4 SlaveBaseSerial API
 
 #### Medium Prio
 * Fully implement Persistent and Caching route providers
 * Allow service discovery based on Flood Dst ID 0xFF and ability to handle such an ACK by the sender (Flood Dst ID would be different than the Routed Dst ID in the ACK)
 * Low-power sketch battery testing (goal: less than 5uA @ 3V cell)
-* Design and implement L3 Serial API for a sniffer node (may not be possible for all Wireless::Driver implementations and may require their modification)
+* Design and implement L3 NetworkSerial API for a sniffer node (may not be possible for all Wireless::Driver implementations and may require their modification)
 * Implement PC test UI for L3 sniffer node
 
 #### Low Prio
