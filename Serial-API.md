@@ -12,19 +12,19 @@ General command format:
 | MSGCODE | Value | Host | Controller | Response | MSGDATA | Description |
 | :------ | :---: | :--: | :--------: | :------- | :------ | :---------- |
 | OK        | 0    | X   | X          | -        | -       | Previous message handled OK |
-| NOK       | 1    | X   | X          | -        | ERRORCODE | Previous message handled OK |
-| UNKNOWN   | 2    | X   | X          | -        | -       | Previous message handled OK |
-| INTERNAL  | 3    | -   | X          | -        | -       | Previous message handled OK |
-| CFGBASIC  | 10   | X   | -          | OK, NOK  | <see below> | Previous message handled OK |
-| CFGNWK    | 11   | X   | -          | OK, NOK  | <see below> | Previous message handled OK |
-| RFINIT    | 20   | X   | -          | OK, NOK  | -       | Previous message handled OK |
-| RFDEINIT  | 21   | X   | -          | OK, NOK  | -       | Previous message handled OK |
-| RFRECV    | 22   | -   | X          | RFRECVACK | <see below> | Previous message handled OK |
-| RFRECVACK | 23   | X   | -          | OK, NOK  | <see below> | Previous message handled OK |
-| RFSTARTRECV | 24 | X   | -          | NOK, RFRECV, OK_MESSAGE_INTERNAL | <see below> | Previous message handled OK |
-| RFSEND    | 25   | X   | -          | NOK, RFSENDACK | <see below> | Previous message handled OK |
-| RFSENDACK | 26   | -   | X          | OK, NOK  | <see below> | Previous message handled OK |
-| RFBCAST   | 27   | X   | -          | OK, NOK  | <see below> | Previous message handled OK |
+| NOK       | 1    | X   | X          | -        | ERRORCODE | Previous message caused error |
+| UNKNOWN   | 2    | X   | X          | -        | -       | Previous message code unknown |
+| INTERNAL  | 3    | -   | X          | -        | -       | Previous message handled as internal |
+| CFGBASIC  | 10   | X   | -          | OK, NOK  | <see below> | Basic device configuration |
+| CFGNWK    | 11   | X   | -          | OK, NOK  | <see below> | Device network configuration |
+| RFINIT    | 20   | X   | -          | OK, NOK  | -       | Initialize the RF module |
+| RFDEINIT  | 21   | X   | -          | OK, NOK  | -       | Deinitialize the RF module|
+| RFRECV    | 22   | -   | X          | RFRECVACK | <see below> | Notifies with a message that has been received |
+| RFRECVACK | 23   | X   | -          | OK, NOK  | <see below> | Returns ACK payload to the received message |
+| RFSTARTRECV | 24 | X   | -          | NOK, RFRECV, OK_MESSAGE_INTERNAL | <see below> | Puts the module in RF receive mode |
+| RFSEND    | 25   | X   | -          | NOK, RFSENDACK | <see below> | Sends a message |
+| RFSENDACK | 26   | -   | X          | OK, NOK  | <see below> | Message ACK received |
+| RFBCAST   | 27   | X   | -          | OK, NOK  | <see below> | Send broadcast message |
 
 MSGDATA for MSGCODE:
 
