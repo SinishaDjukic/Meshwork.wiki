@@ -20,8 +20,8 @@
 
 ### TODO
 #### High Prio
-* Update Serial API specification page to reflect latest changes
 * Test Flood mode on NRF24L01+ with three nodes
+* Test Broadcast on NRF24L01+ with three nodes
 * Fix namespaces of non-public API classes (like NetworkV1)
 * Check performance and timeouts while sending and replying to messages. Will use JMeshwork Host for implementing performance tests
 * Code footprint reduction (besides removing logs)
@@ -36,6 +36,7 @@
 
 #### Low Prio
 * Test Routed and Flood modes on NRF24L01+ with more 10 nodes
+* Test Broadcast on NRF24L01+ with more 10 nodes
 * Implement a flood handling shortcut on routing nodes: if a router already knows the correct route it could "fake" an ACK instead of the Dst node, and fill out the route itself. The potential drawback is that such a stored route may not be valid anymore
 * Discard LineReader.h in favor of Cosa's new equivalent
 * Cleanup TODOs in the code
