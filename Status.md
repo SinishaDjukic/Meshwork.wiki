@@ -12,7 +12,7 @@
 ### Tested and Verified to be Working
 * Direct, Routed and Flood modes on NRF24L01+ with two nodes
 * Returning ACK payload
-* Test Routed and Flood modes on NRF24L01+ with three nodes
+* Test Routed mode on NRF24L01+ with three nodes
 * Implement PC Host library for L3 NetworkSerial API
 
 ### Not Working
@@ -20,6 +20,8 @@
 
 ### TODO
 #### High Prio
+* Test Flood mode on NRF24L01+ with three nodes
+* Fix namespaces of non-public API classes (like NetworkV1)
 * Check performance and timeouts while sending and replying to messages. Will use JMeshwork Host for implementing performance tests
 * Code footprint reduction (besides removing logs)
 
