@@ -12,26 +12,27 @@
 ### Tested and Verified to be Working
 * Direct, Routed and Flood modes on NRF24L01+ with two nodes
 * Returning ACK payload
+* Test Routed and Flood modes on NRF24L01+ with three nodes
+* Implement PC Host library for L3 NetworkSerial API
 
 ### Not Working
 ...
 
 ### TODO
 #### High Prio
-* Test Routed and Flood modes on NRF24L01+ with more than two nodes
-* Check performance and timeouts while sending and replying to messages
-* Implement PC Host UI for L3 NetworkSerial API
-* Implement PC Host UI for L4 ControllerBaseSerial API
-* Implement PC Host UI for L4 SlaveBaseSerial API
+* Check performance and timeouts while sending and replying to messages. Will use JMeshwork Host for implementing performance tests
+* Code footprint reduction (besides removing logs)
 
 #### Medium Prio
 * Fully implement Persistent and Caching route providers
 * Allow service discovery based on Flood Dst ID 0xFF and ability to handle such an ACK by the sender (Flood Dst ID would be different than the Routed Dst ID in the ACK)
 * Low-power sketch battery testing (goal: less than 5uA @ 3V cell)
 * Design and implement L3 NetworkSerial API for a sniffer node (may not be possible for all Wireless::Driver implementations and may require their modification)
-* Implement PC test UI for L3 sniffer node
+* Implement PC Host UI for L3 NetworkSerial API
+* Implement PC Host UI for L3 sniffer node
 
 #### Low Prio
+* Test Routed and Flood modes on NRF24L01+ with more 10 nodes
 * Implement a flood handling shortcut on routing nodes: if a router already knows the correct route it could "fake" an ACK instead of the Dst node, and fill out the route itself. The potential drawback is that such a stored route may not be valid anymore
 * Discard LineReader.h in favor of Cosa's new equivalent
 * Cleanup TODOs in the code
@@ -41,3 +42,5 @@
 * Sanity checks for message and structure lengths
 * Test with other RF chips (first RF Link Kits, then TI CC1101)
 * Continue Network Management Layer (L4) design and implementation
+* Implement PC Host UI for L4 ControllerBaseSerial API
+* Implement PC Host UI for L4 SlaveBaseSerial API
