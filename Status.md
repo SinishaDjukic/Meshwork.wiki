@@ -10,6 +10,8 @@
 * Refactor namespaces and folders to make a clearer distinction of protocol layers; make it easier to choose a functionality subset for a given deployment
 * Implement L3 Serial Host-based performance tests for Direct, Routed and Flood
 * Implement L3 Serial Router Java Library (in JMeshwork) for L3 NetworkSerial API
+* Better logging, which can be disabled at compile time
+* L3 Serial Router sketch for Mega, utilizing UART3 for debug/logs prints
 
 ### Tested and Verified to be Working
 * Send payload via Direct, Routed and Flood modes on NRF24L01+ with two nodes, including empty NOP
