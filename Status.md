@@ -8,12 +8,14 @@
 * Serial console sketch for manual testing (big, but still fits 32K)
 * Design and implement L3 NetworkSerial API
 * Refactor namespaces and folders to make a clearer distinction of protocol layers; make it easier to choose a functionality subset for a given deployment
+* Implement L3 Serial Host-based performance tests for Direct, Routed and Flood
+* Implement L3 Serial Router Java Library (in JMeshwork) for L3 NetworkSerial API
 
 ### Tested and Verified to be Working
-* Direct, Routed and Flood modes on NRF24L01+ with two nodes
-* Returning ACK payload
+* Send payload via Direct, Routed and Flood modes on NRF24L01+ with two nodes, including empty NOP
+* Returning ACK payload, including empty NOP
 * Test Routed mode on NRF24L01+ with three nodes
-* Implement PC Host library for L3 NetworkSerial API
+* L3 Serial Router Java library
 
 ### Not Working
 ...
@@ -23,7 +25,6 @@
 * Test Flood mode on NRF24L01+ with three nodes
 * Test Broadcast on NRF24L01+ with three nodes
 * Fix namespaces of non-public API classes (like NetworkV1)
-* Check performance and timeouts while sending and replying to messages. Will use JMeshwork Host for implementing performance tests
 * Code footprint reduction (besides removing logs)
 
 #### Medium Prio
@@ -32,11 +33,11 @@
 * Low-power sketch battery testing (goal: less than 5uA @ 3V cell)
 * Design and implement L3 NetworkSerial API for a sniffer node (may not be possible for all Wireless::Driver implementations and may require their modification)
 * Implement PC Host UI for L3 NetworkSerial API
-* Implement PC Host UI for L3 sniffer node
+* Implement PC Host UI for L3 Sniffer node
 
 #### Low Prio
-* Test Routed and Flood modes on NRF24L01+ with more 10 nodes
-* Test Broadcast on NRF24L01+ with more 10 nodes
+* Test Routed and Flood modes on NRF24L01+ with up to 10 nodes
+* Test Broadcast on NRF24L01+ with up to 10 nodes
 * Implement a flood handling shortcut on routing nodes: if a router already knows the correct route it could "fake" an ACK instead of the Dst node, and fill out the route itself. The potential drawback is that such a stored route may not be valid anymore
 * Discard LineReader.h in favor of Cosa's new equivalent
 * Cleanup TODOs in the code
