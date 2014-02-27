@@ -14,11 +14,12 @@
 ### Tested and Verified to be Working
 * Send payload via Direct, Routed and Flood modes on NRF24L01+ with two nodes, including empty NOP
 * Returning ACK payload, including empty NOP
-* Test Routed mode on NRF24L01+ with three nodes
+* Routed mode on NRF24L01+ with three nodes
 * L3 Serial Router Java library
 
-### Not Working
-...
+### Not Tested / Not Working
+* CC1101 RF
+* RF Link Kits
 
 ### TODO
 #### High Prio
