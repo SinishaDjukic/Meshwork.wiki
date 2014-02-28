@@ -56,7 +56,7 @@ Payload structure:
     Delivery Info = Direct Info OR Routed Info OR Flood Info
     Direct Info = (empty/none)
     Route Info = Node Count X | Routed Src ID | Node 1 | … | Node X | Routed Dst ID | Breadcrumb Bitfield
-    Floof Info = Discovered Node Count X | Flood Src ID | … | Flood Dst ID
+    Flood Info = Discovered Node Count X | Flood Src ID | … | Flood Dst ID
 
 
 `Nwk Ctrl` (network control) defines how a message should be delivered based on the following routing modes:
