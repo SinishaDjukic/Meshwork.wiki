@@ -13,4 +13,4 @@ The Meshwork Examples should be placed as follows: `<Sketchbook>\Examples\Meshwo
 
 Finally, the Meshwork library is linked as follows: `<Sketchbook>\libraries\Meshwork` -> `<Meshwork>\Code\Library`
 
-You can now try to open e.g. the `MeshV1RouterSerial` example in the IDE, choose e.g. `Cosa Arduino Uno (ATmega328)` board and compile against it.
+You can now try to open e.g. the `NetworkV1\Console\Console.ino` example in the IDE, choose e.g. `Cosa Arduino Uno (ATmega328)` board and compile against it.
