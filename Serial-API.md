@@ -75,7 +75,6 @@ General command format (same as L3 Serial API):
 | OK        | 0    | X   | X          | -        | -       | Previous message handled OK |
 | NOK       | 1    | X   | X          | -        | ERRORCODE | Previous message handled with error |
 | UNKNOWN   | 2    | X   | X          | -        | -       | Unsupported or unknown message command |
-| INTERNAL  | 3    | -   | X          | -        | -       | Indicates an internal message |
 | CFGBASIC  | 10   | X   | -          | OK, NOK  | <see below> | Configure basic settings |
 | ZCINIT    | 48   | X   | -          | OK, NOK  | -       | Put slave into ZeroConf Initialization state |
 | ZCDEINIT  | 49   | X   | -          | OK, NOK  | -       | Finish ZeroConf Initialization and return to normal mode |
