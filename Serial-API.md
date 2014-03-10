@@ -57,13 +57,13 @@ MSGDATA for MSGCODE:
 The Meshwork ZeroConf Serial API is designed for ad hoc network management via a dedicated, secure medium such as wired UART or close-range IR UART. The controller and the slave node are physically coupled (depending on the serial medium) and both are set to Adding mode. The controller sets a sequence of commands via the serial, which will configure the slave node to be part of the controller's network, sending it the network ID, network key, and a newly allocated node ID. The removal is done in a similar fashion.
 
 The advantages over an L4 network-level inclusion are:
-# Increased security, since the network key is transferred over a close-range or wired medium vs an open RF channel, in which both devices are guaranteed to be operated by the network owner
-# Reduced management protocol complexity, since there is no need for network-level broadcasts, discovery, special routing handling, multicontroller synchronization, and so on
+* Increased security, since the network key is transferred over a close-range or wired medium vs an open RF channel, in which both devices are guaranteed to be operated by the network owner
+* Reduced management protocol complexity, since there is no need for network-level broadcasts, discovery, special routing handling, multicontroller synchronization, and so on
 
 Some disadvantages:
-# Requires UART usage, which increases the code size slightly
-# Possibly requires some extra components; e.g. in case of IR UART we need IR LED + PIN diode, or IR LED + phototransistor
-# Assumes that multicontroller synchronization is done elsewhere, which is an oversimplification
+* Requires UART usage, which increases the code size slightly
+* Possibly requires some extra components; e.g. in case of IR UART we need IR LED + PIN diode, or IR LED + phototransistor
+* Assumes that multicontroller synchronization is done elsewhere, which is an oversimplification
 
 General command format (same as L3 Serial API):
 
