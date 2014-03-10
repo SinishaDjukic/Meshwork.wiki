@@ -2,7 +2,7 @@
 Every Meshwork layer has its own serial API, which ensures modularity, so that only subset of features can be used both via local code and via serial.
 
 ### L3 Serial API
-To avoid robustness and ensure simplicity of implementation the L3 Serial API is purely request-response based. The controller (MCU) side never sends any unsolicited messages. All messages are sent as a response to a command sent by the host. Below is a list of commands and possible responses.
+To improve robustness and ensure simplicity of implementation the L3 Serial API is purely request-response based. The controller (MCU) side never sends any unsolicited messages. All messages are sent as a response to a command sent by the host. Below is a list of commands and possible responses.
 
 General command format:
 
@@ -50,3 +50,44 @@ MSGDATA for MSGCODE:
     RFGETROUTECOUNTRES = ROUTECOUNT
     RFGETROUTE = DST | ROUTEINDEX
     RFGETROUTERES = HOPCOUNT | SRC | <list of HOPs> | DST
+
+### L3.5 ZeroConf Serial API
+**Work in progress!**
+
+The Meshwork ZeroConf Serial API is designed for ad hoc network management via a dedicated, secure medium such as wired UART or close-range IR UART. The controller and the slave node are physically coupled (depending on the serial medium) and both are set to Adding mode. The controller sets a sequence of commands via the serial, which will configure the slave node to be part of the controller's network, sending it the network ID, network key, and a newly allocated node ID. The removal is done in a similar fashion.
+
+The advantages over an L4 network-level inclusion are:
+# Increased security, since the network key is transferred over a close-range or wired medium vs an open RF channel, in which both devices are guaranteed to be operated by the network owner
+# Reduced management protocol complexity, since there is no need for network-level broadcasts, discovery, special routing handling, multicontroller synchronization, and so on
+
+Some disadvantages:
+# Requires UART usage, which increases the code size slightly
+# Possibly requires some extra components; e.g. in case of IR UART we need IR LED + PIN diode, or IR LED + phototransistor
+# Assumes that multicontroller synchronization is done elsewhere, which is an oversimplification
+
+General command format (same as L3 Serial API):
+
+    SEQ | LEN | MSG
+    MSG = MSGCODE | MSGDATA
+
+| MSGCODE | Value | Host | Controller | Response | MSGDATA | Description |
+| :------ | :---: | :--: | :--------: | :------- | :------ | :---------- |
+| OK        | 0    | X   | X          | -        | -       | Previous message handled OK |
+| NOK       | 1    | X   | X          | -        | ERRORCODE | Previous message handled with error |
+| UNKNOWN   | 2    | X   | X          | -        | -       | Unsupported or unknown message command |
+| INTERNAL  | 3    | -   | X          | -        | -       | Indicates an internal message |
+| CFGBASIC  | 10   | X   | -          | OK, NOK  | <see below> | Configure basic settings |
+| ZCINIT    | 48   | X   | -          | OK, NOK  | -       | Put slave into ZeroConf Initialization state |
+| ZCDEINIT  | 49   | X   | -          | OK, NOK  | -       | Finish ZeroConf Initialization and return to normal mode |
+| ZCID      | 50   | X   | -          | ZCIDRES, NOK | -   | Request Slave node identification |
+| ZCIDRES   | 51   | -   | X          | -        | <see below> | Returns Slave node identification |
+| ZCNWKID   | 52   | X   | -          | ZCNWKIDRES, NOK | - | Request Slave's network identification |
+| ZCNWKIDRES | 53  | -   | X          | -        | <see below> | Returns Slave's network identification |
+| ZCCFGNWK  | 54   | X   | -          | OK, NOK  | <see below> | Configures Slave's network parameters |
+
+MSGDATA for MSGCODE:
+
+    ERRORCODE  = <list of possible errors TBD>
+    ZCIDRES    = NKWCAPS | DELIVERY | SERNUMLEN | SERNUM
+    ZCNWKIDRES = NWK ID | NODE ID
+    ZCCFGNWK   = NWK ID | NODE ID | NWKKEYLEN | NWKKEY
