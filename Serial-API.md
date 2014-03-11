@@ -83,6 +83,7 @@ General command format (same as L3 Serial API):
 | ZCNWKID   | 52   | X   | -          | ZCNWKIDRES, NOK | - | Request Slave's network identification |
 | ZCNWKIDRES | 53  | -   | X          | -        | <see below> | Returns Slave's network identification |
 | ZCCFGNWK  | 54   | X   | -          | OK, NOK  | <see below> | Configures Slave's network parameters |
+| ZCCFGREP  | 55   | X   | -          | OK, NOK  | <see below> | Configures Slave's reporting parameters |
 
 MSGDATA for MSGCODE:
 
@@ -90,3 +91,16 @@ MSGDATA for MSGCODE:
     ZCIDRES    = NKWCAPS | DELIVERY | SERNUMLEN | SERNUM
     ZCNWKIDRES = NWK ID | NODE ID
     ZCCFGNWK   = NWK ID | NODE ID | NWKKEYLEN | NWKKEY
+    ZCCFGREP   = TARGET NODE ID | REPFLAGS
+    REPFLAGS   = <list of reporting flags TBD>
+
+REPFLAGS (8 bit mask):
+
+    b0: Report after add/remove to/from the network
+    b1: Report values upon discrete change
+    b2: Report values upon threshold change
+    b3: Reserved
+    b4: Reserved
+    b5: Reserved
+    b6: Reserved
+    b7: Reserved
