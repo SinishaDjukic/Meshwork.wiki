@@ -12,6 +12,7 @@
 * Implement L3 Serial Router Java Library (in JMeshwork) for L3 NetworkSerial API
 * Better logging, which can be disabled at compile time
 * L3 Serial Router sketch for Mega, utilizing UART3 for debug/logs prints
+* Fix namespaces of non-public API classes (like NetworkV1)
 
 ### Tested and Verified to be Working
 * Send payload via Direct, Routed and Flood modes on NRF24L01+ with two nodes, including empty NOP
@@ -25,13 +26,13 @@
 
 ### TODO
 #### High Prio
+* Implement L3.5 ZeroConf Serial for controller and slave
 * Test Flood mode on NRF24L01+ with three nodes
 * Test Broadcast on NRF24L01+ with three nodes
-* Fix namespaces of non-public API classes (like NetworkV1)
 * Code footprint reduction (besides removing logs)
 
 #### Medium Prio
-* Fully implement Persistent and Caching route providers
+* Fully implement Persistent (EEPROM-based) and Caching (RAM-based) route providers
 * Allow service discovery based on Flood Dst ID 0xFF and ability to handle such an ACK by the sender (Flood Dst ID would be different than the Routed Dst ID in the ACK)
 * Low-power sketch battery testing (goal: less than 5uA @ 3V cell)
 * Design and implement L3 NetworkSerial API for a sniffer node (may not be possible for all Wireless::Driver implementations and may require their modification)
