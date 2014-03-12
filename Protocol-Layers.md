@@ -40,12 +40,12 @@ Although the above data is not necessarily transferred (entirely) as data via th
     * ACK with payload
     * Routing Path
 * Provides new functions:
-    * Send a Direct message from source node to destination node
-    * Send Routed message using a known route (intermediate hops)
-    * Send a message using the Flood mechanism, which discovers a path to the destination mode automatically
-    * Send back a routed ACK (optionally with payload) to the source node
+    * Ability to send a Direct (in-sight) message from source node to destination node
+    * Ability to send a Routed message using a known route (up to 8 intermediate hops)
+    * Ability to send a message using the Flood mechanism, which discovers a route to the destination node automatically
+    * Ability to send back a Routed ACK (optionally with payload) to the source node
     * Automatic message rerouting on qualified nodes
-    * Automatic flood message rebroadcasting on qualified nodes
+    * Automatic Flood message rebroadcasting on qualified nodes
 
 Payload structure:
 
