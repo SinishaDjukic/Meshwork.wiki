@@ -27,13 +27,15 @@
 ### TODO
 #### High Prio
 * Implement L3.5 ZeroConf Serial for controller and slave
+* Allow service discovery based on Flood Dst ID 0xFF and ability to handle such an ACK by the sender (Flood Dst ID would be different than the Routed Dst ID in the ACK)
+* Design Device Monitor service discovery on a dedicated system port
+* Implement Device Monitor node discovery and reporting in slave nodes
 * Test Flood mode on NRF24L01+ with three nodes
 * Test Broadcast on NRF24L01+ with three nodes
 * Code footprint reduction (besides removing logs)
 
 #### Medium Prio
 * Fully implement Persistent (EEPROM-based) and Caching (RAM-based) route providers
-* Allow service discovery based on Flood Dst ID 0xFF and ability to handle such an ACK by the sender (Flood Dst ID would be different than the Routed Dst ID in the ACK)
 * Low-power sketch battery testing (goal: less than 5uA @ 3V cell)
 * Design and implement L3 NetworkSerial API for a sniffer node (may not be possible for all Wireless::Driver implementations and may require their modification)
 * Implement PC Host UI for L3 NetworkSerial API
