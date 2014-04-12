@@ -31,27 +31,27 @@
 * Test Flood mode on NRF24L01+ with 5 nodes
 * Test Broadcast on NRF24L01+ with 5 nodes
 * Allow service discovery based on Flood Dst ID 0xFF and ability to handle such an ACK by the sender (Flood Dst ID would be different than the Routed Dst ID in the ACK)
-* Design Device Monitor service discovery on a dedicated system port
-* Implement Device Monitor node discovery and reporting in slave nodes
-* Code footprint reduction (besides removing logs)
+* Continue Network Management Layer (L4) design and implementation
 * Sample sketch, which loads initial configuration from EEPROM (can be written to e.g. via TSB bootloader)
 * Test TSB bootloader
 
 #### Medium Prio
-* Implement L3.5 ZeroConf Serial for controller and slave
+* Design Device Monitor service discovery on a dedicated system port
+* Implement Device Monitor node discovery and reporting in slave nodes
+* Test with other RF chips (TI CC1101, RF Link Kits)
 * Low-power sketch battery testing (goal: less than 5uA @ 3V cell)
-* Design and implement L3 NetworkSerial API for a sniffer node (may not be possible for all Wireless::Driver implementations and may require their modification)
+* Code footprint reduction (besides removing logs)
 * Implement PC Host UI for L3 NetworkSerial API
 * Implement PC Host UI for L3 Sniffer node
 
 #### Low Prio
+* Implement L3.5 ZeroConf Serial for controller and slave
+* Design and implement L3 NetworkSerial API for a sniffer node (may not be possible for all Wireless::Driver implementations and may require their modification)
 * Cleanup TODOs in the code
 * Improve and cleanup traces
 * Improve documentation and comments
 * Add more example sketches (minimalistic sender, low-power wakeup template sketch, etc.)
 * Sanity checks for message and structure lengths
-* Test with other RF chips (first RF Link Kits, then TI CC1101)
-* Continue Network Management Layer (L4) design and implementation
 * Implement PC Host UI for L4 ControllerBaseSerial API
 * Implement PC Host UI for L4 SlaveBaseSerial API
 * Discard LineReader.h in favor of Cosa's new equivalent
