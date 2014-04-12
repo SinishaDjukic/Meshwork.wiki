@@ -13,6 +13,7 @@
 * Better logging, which can be disabled at compile time
 * L3 Serial Router sketch for Mega, utilizing UART3 for debug/logs prints
 * Fix namespaces of non-public API classes (like NetworkV1)
+* Fully implement Persistent (EEPROM-based) and Caching (RAM-based) route providers
 
 ### Tested and Verified to be Working
 * Send payload via Direct, Routed and Flood modes on NRF24L01+ with two nodes, including empty NOP
@@ -26,16 +27,18 @@
 
 ### TODO
 #### High Prio
-* Implement L3.5 ZeroConf Serial for controller and slave
+* Test RAM and EEPROM route caches
+* Test Flood mode on NRF24L01+ with 5 nodes
+* Test Broadcast on NRF24L01+ with 5 nodes
 * Allow service discovery based on Flood Dst ID 0xFF and ability to handle such an ACK by the sender (Flood Dst ID would be different than the Routed Dst ID in the ACK)
 * Design Device Monitor service discovery on a dedicated system port
 * Implement Device Monitor node discovery and reporting in slave nodes
-* Test Flood mode on NRF24L01+ with three nodes
-* Test Broadcast on NRF24L01+ with three nodes
 * Code footprint reduction (besides removing logs)
+* Sample sketch, which loads initial configuration from EEPROM (can be written to e.g. via TSB bootloader)
+* Test TSB bootloader
 
 #### Medium Prio
-* Fully implement Persistent (EEPROM-based) and Caching (RAM-based) route providers
+* Implement L3.5 ZeroConf Serial for controller and slave
 * Low-power sketch battery testing (goal: less than 5uA @ 3V cell)
 * Design and implement L3 NetworkSerial API for a sniffer node (may not be possible for all Wireless::Driver implementations and may require their modification)
 * Implement PC Host UI for L3 NetworkSerial API
