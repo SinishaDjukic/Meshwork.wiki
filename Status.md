@@ -45,10 +45,6 @@
 * Implement PC Host UI for L3 Sniffer node
 
 #### Low Prio
-* Test Routed and Flood modes on NRF24L01+ with up to 10 nodes
-* Test Broadcast on NRF24L01+ with up to 10 nodes
-* Implement a flood handling shortcut on routing nodes: if a router already knows the correct route it could "fake" an ACK instead of the Dst node, and fill out the route itself. The potential drawback is that such a stored route may not be valid anymore
-* Discard LineReader.h in favor of Cosa's new equivalent
 * Cleanup TODOs in the code
 * Improve and cleanup traces
 * Improve documentation and comments
@@ -58,3 +54,4 @@
 * Continue Network Management Layer (L4) design and implementation
 * Implement PC Host UI for L4 ControllerBaseSerial API
 * Implement PC Host UI for L4 SlaveBaseSerial API
+* Discard LineReader.h in favor of Cosa's new equivalent
