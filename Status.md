@@ -13,7 +13,9 @@
 * Better logging, which can be disabled at compile time
 * L3 Serial Router sketch for Mega, utilizing UART3 for debug/logs prints
 * Fix namespaces of non-public API classes (like NetworkV1)
-* Fully implement Persistent (EEPROM-based) and Caching (RAM-based) route providers
+* Fully implement RouteCache (RAM) and RouteCachePersistent (RAM+EEPROM)
+* Implement test for RouteCache
+* Implement more examples: Beacon, Router
 
 ### Tested and Verified to be Working
 * Send payload via Direct, Routed and Flood modes on NRF24L01+ with two nodes, including empty NOP
@@ -27,7 +29,8 @@
 
 ### TODO
 #### High Prio
-* Test RAM and EEPROM route caches
+* Implement test for RouteCachePersistent
+* Test RAM and EEPROM route caches in practice
 * Test Flood mode on NRF24L01+ with 5 nodes
 * Test Broadcast on NRF24L01+ with 5 nodes
 * Allow service discovery based on Flood Dst ID 0xFF and ability to handle such an ACK by the sender (Flood Dst ID would be different than the Routed Dst ID in the ACK)
