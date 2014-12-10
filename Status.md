@@ -14,13 +14,11 @@
 * L3 Serial Router sketch for Mega, utilizing UART3 for debug/logs prints
 * Fix namespaces of non-public API classes (like NetworkV1)
 * Fully implement RouteCache (RAM) and RouteCachePersistent (RAM+EEPROM)
-* Implement test for RouteCache
-* Implement more examples: Beacon, Router
-
-### Tested and Verified to be Working
+* Implement tests for RouteCache
+* Implement more examples: Beacon, Router, SerialRouter, ZeroConfRouter
 * Send payload via Direct, Routed and Flood modes on NRF24L01+ with two nodes, including empty NOP
 * Returning ACK payload, including empty NOP
-* Routed mode on NRF24L01+ with three nodes
+* Routed and Flood mode on NRF24L01+ with three nodes
 * L3 Serial Router Java library
 
 ### Not Tested / Not Working
@@ -29,16 +27,18 @@
 
 ### TODO
 #### High Prio
-* Implement test for RouteCachePersistent
-* Test RAM and EEPROM route caches in practice
+* Add demonstration sketches with high MW_DELAY_FACTOR and multiple LEDs to visualize the traffic
 * Test Flood mode on NRF24L01+ with 5 nodes
 * Test Broadcast on NRF24L01+ with 5 nodes
+* Finalize low-power design, sketches and recommendations
+* Test RAM and EEPROM route caches in practice
+* Implement test for RouteCachePersistent
 * Allow service discovery based on Flood Dst ID 0xFF and ability to handle such an ACK by the sender (Flood Dst ID would be different than the Routed Dst ID in the ACK)
 * Continue Network Management Layer (L4) design and implementation
 * Sample sketch, which loads initial configuration from EEPROM (can be written to e.g. via TSB bootloader)
-* Test TSB bootloader
 
 #### Medium Prio
+* Test TSB bootloader, which allows for easy mass-flashing and mass-configuration of nodes
 * Design Device Monitor service discovery on a dedicated system port
 * Implement Device Monitor node discovery and reporting in slave nodes
 * Test with other RF chips (TI CC1101, RF Link Kits)
@@ -53,7 +53,7 @@
 * Cleanup TODOs in the code
 * Improve and cleanup traces
 * Improve documentation and comments
-* Add more example sketches (minimalistic sender, low-power wakeup template sketch, etc.)
+* Add more example sketches (minimalistic sender, low-power wakeup sketch, etc.)
 * Sanity checks for message and structure lengths
 * Implement PC Host UI for L4 ControllerBaseSerial API
 * Implement PC Host UI for L4 SlaveBaseSerial API
