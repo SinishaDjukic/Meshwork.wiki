@@ -77,21 +77,27 @@ General command format (same as L3 Serial API):
 | UNKNOWN   | 2    | X   | X          | -        | -       | Unsupported or unknown message command |
 | ZCINIT    | 48   | X   | -          | OK, NOK  | -       | Put slave into ZeroConf Initialization state |
 | ZCDEINIT  | 49   | X   | -          | OK, NOK  | -       | Finish ZeroConf Initialization and return to normal mode |
-| ZCID      | 50   | X   | -          | ZCIDRES, NOK | -   | Request Slave node identification |
-| ZCIDRES   | 51   | -   | X          | -        | see below | Returns Slave node identification |
-| ZCNWKID   | 52   | X   | -          | ZCNWKIDRES, NOK | - | Request Slave's network identification |
-| ZCNWKIDRES | 53  | -   | X          | -        | see below | Returns Slave's network identification |
-| ZCCFGNWK  | 54   | X   | -          | OK, NOK  | see below | Configures Slave's network parameters |
-| ZCCFGREP  | 55   | X   | -          | OK, NOK  | see below | Configures Slave's reporting parameters |
+| ZCDEVREQ      | 50   | X   | -          | ZCDEVRES, NOK | -   | Request device configuration flags identification |
+| ZCDEVRES   | 51   | -   | X          | -        | see below | Return device configuration flags |
+| ZCDEVCFG   | 52   | X   | -          | -        | see below | Configure device configuration flags |
+| ZCNWKREQ   | 53   | X   | -          | ZCNWKRES, NOK | - | Request network configuration flags |
+| ZCNWKRES | 54  | -   | X          | -        | see below | Return network configuration flags |
+| ZCNWKCFG  | 55   | X   | -          | OK, NOK  | see below | Configure network configuration flags |
+| ZCREPREQ  | 56   | X   | -          | ZCREPRES, NOK  | see below | Request reporting parameters |
+| ZCREPRES  | 57   | -   | X          | OK, NOK  | see below | Return reporting parameters |
+| ZCREPCFG  | 58   | X   | -          | OK, NOK  | see below | Configure reporting parameters |
+| ZCSERIALREQ  | 59   | X   | -          | ZCSERIALRES, NOK  | see below | Request serial number |
+| ZCSERIALRES  | 60   | -   | X          | OK, NOK  | see below | Return serial number |
+| ZCSERIALCFG  | 61   | X   | -          | OK, NOK  | see below | Configure serial number |
 
 MSGDATA for MSGCODE:
 
-    ERRORCODE  = <list of possible errors TBD>
-    ZCIDRES    = NKWCAPS | DELIVERY | SERNUMLEN | SERNUM
-    ZCNWKIDRES = CHANNEL ID | NWK ID | NODE ID
-    ZCCFGNWK   = CHANNEL ID | NWK ID | NODE ID | NWKKEYLEN | NWKKEY
-    ZCCFGREP   = TARGET NODE ID | REPFLAGS
-    REPFLAGS   = <list of reporting flags TBD>
+    ERRORCODE   = <list of possible errors TBD>
+    ZCDEVRES    = NKWCAPS | DELIVERY
+    ZCNWKRES    = CHANNEL | NWK ID | NODE ID | NWKKEYLEN | NWKKEY
+    ZCREPRES    = REPORTING NODE ID | REPFLAGS
+    ZCSERIALRES = SERNUMLEN | SERNUM
+    REPFLAGS    = <list of reporting flags TBD>
 
 REPFLAGS (8 bit mask):
 
