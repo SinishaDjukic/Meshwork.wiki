@@ -22,7 +22,7 @@
 * L3 Serial Router Java library
 
 ### In Progress
-* Implement L3.5 ZeroConf Serial for controller and slave
+* Implement L3 ZeroConf Serial for controller and slave
 * Implement PC Host UI for L3 ZeroConf Serial API
 * Add demonstration sketches with high MW_DELAY_FACTOR and multiple LEDs to visualize the traffic
 * Test RAM and EEPROM route caches in practice
