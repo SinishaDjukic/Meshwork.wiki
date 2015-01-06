@@ -44,10 +44,10 @@
 * Test with other RF chips (TI CC1101, RF Link Kits)
 * Low-power sketch battery testing (goal: less than 5uA @ 3V cell)
 * Code footprint reduction (besides removing logs)
-* Implement PC Host UI for L3 Sniffer node
 
 #### Low Prio
 * Design and implement L3 NetworkSerial API for a sniffer node (may not be possible for all Wireless::Driver implementations and may require their modification)
+* Implement PC Host UI for L3 Sniffer node
 * Cleanup TODOs in the code
 * Improve and cleanup traces
 * Improve documentation and comments
