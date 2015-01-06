@@ -21,17 +21,17 @@
 * Routed and Flood mode on NRF24L01+ with three nodes
 * L3 Serial Router Java library
 
-### Not Tested / Not Working
-* CC1101 RF
-* RF Link Kits
+### In Progress
+* Implement L3.5 ZeroConf Serial for controller and slave
+* Implement PC Host UI for L3 ZeroConf Serial API
+* Add demonstration sketches with high MW_DELAY_FACTOR and multiple LEDs to visualize the traffic
+* Test RAM and EEPROM route caches in practice
 
 ### TODO
 #### High Prio
-* Add demonstration sketches with high MW_DELAY_FACTOR and multiple LEDs to visualize the traffic
 * Test Flood mode on NRF24L01+ with 5 nodes
 * Test Broadcast on NRF24L01+ with 5 nodes
 * Finalize low-power design, sketches and recommendations
-* Test RAM and EEPROM route caches in practice
 * Implement test for RouteCachePersistent
 * Allow service discovery based on Flood Dst ID 0xFF and ability to handle such an ACK by the sender (Flood Dst ID would be different than the Routed Dst ID in the ACK)
 * Continue Network Management Layer (L4) design and implementation
@@ -44,11 +44,9 @@
 * Test with other RF chips (TI CC1101, RF Link Kits)
 * Low-power sketch battery testing (goal: less than 5uA @ 3V cell)
 * Code footprint reduction (besides removing logs)
-* Implement PC Host UI for L3 NetworkSerial API
 * Implement PC Host UI for L3 Sniffer node
 
 #### Low Prio
-* Implement L3.5 ZeroConf Serial for controller and slave
 * Design and implement L3 NetworkSerial API for a sniffer node (may not be possible for all Wireless::Driver implementations and may require their modification)
 * Cleanup TODOs in the code
 * Improve and cleanup traces
