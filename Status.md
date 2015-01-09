@@ -27,9 +27,7 @@
 * Implement PC Host UI for L3 ZeroConf Serial API
 * Add demonstration sketches with high MW_DELAY_FACTOR and multiple LEDs to visualize the traffic
 * Test RAM and EEPROM route caches in practice
-* Reverse SEQ and LEN bytes in serial protocols
-* Add a sub-code byte serial protocols to ensure enough code variants
-* Implement serial communication init/reinit based on a marker byte sequence (e.g. 32 bytes 0x00)
+* Improve serial disconnection and error robustness (implement serial communication init/reinit based on a marker byte sequence, e.g. 32 bytes 0x00)
 
 ### TODO
 #### High Prio
