@@ -98,20 +98,20 @@ Note: the table below is really a Markdown code, which rendered nice originally,
 
     | SUBCODE      | Value | Host | Node       | Response         | MSGDATA   | Description |
     | :----------- | :---: | :--: | :--------: | :--------------- | :-------- | :---------- |
-    | ZCINIT       | 48    | X    | -          | OK, NOK          | -         | Put slave into ZeroConf Initialization state |
-    | ZCDEINIT     | 49    | X    | -          | OK, NOK          | -         | Finish ZeroConf Initialization and return to normal mode |
-    | ZCDEVREQ     | 50    | X    | -          | ZCDEVRES, NOK    | -         | Request device configuration flags identification |
-    | ZCDEVRES     | 51    | -    | X          | -                | see below | Return device configuration flags |
-    | ZCDEVCFG     | 52    | X    | -          | -                | see below | Configure device configuration flags |
-    | ZCNWKREQ     | 53    | X    | -          | ZCNWKRES, NOK    | -         | Request network configuration flags |
-    | ZCNWKRES     | 54    | -    | X          | -                | see below | Return network configuration flags |
-    | ZCNWKCFG     | 55    | X    | -          | OK, NOK          | see below | Configure network configuration flags |
-    | ZCREPREQ     | 56    | X    | -          | ZCREPRES, NOK    | see below | Request reporting parameters |
-    | ZCREPRES     | 57    | -    | X          | OK, NOK          | see below | Return reporting parameters |
-    | ZCREPCFG     | 58    | X    | -          | OK, NOK          | see below | Configure reporting parameters |
-    | ZCSERIALREQ  | 59    | X    | -          | ZCSERIALRES, NOK | see below | Request serial number |
-    | ZCSERIALRES  | 60    | -    | X          | OK, NOK          | see below | Return serial number |
-    | ZCSERIALCFG  | 61    | X    | -          | OK, NOK          | see below | Configure serial number |
+    | ZCINIT       | 41    | X    | -          | OK, NOK          | -         | Put slave into ZeroConf Initialization state |
+    | ZCDEINIT     | 42    | X    | -          | OK, NOK          | -         | Finish ZeroConf Initialization and return to normal mode |
+    | ZCDEVREQ     | 43    | X    | -          | ZCDEVRES, NOK    | -         | Request device configuration flags identification |
+    | ZCDEVRES     | 44    | -    | X          | -                | see below | Return device configuration flags |
+    | ZCDEVCFG     | 45    | X    | -          | -                | see below | Configure device configuration flags |
+    | ZCNWKREQ     | 46    | X    | -          | ZCNWKRES, NOK    | -         | Request network configuration flags |
+    | ZCNWKRES     | 47    | -    | X          | -                | see below | Return network configuration flags |
+    | ZCNWKCFG     | 48    | X    | -          | OK, NOK          | see below | Configure network configuration flags |
+    | ZCREPREQ     | 48    | X    | -          | ZCREPRES, NOK    | see below | Request reporting parameters |
+    | ZCREPRES     | 50    | -    | X          | OK, NOK          | see below | Return reporting parameters |
+    | ZCREPCFG     | 51    | X    | -          | OK, NOK          | see below | Configure reporting parameters |
+    | ZCSERIALREQ  | 52    | X    | -          | ZCSERIALRES, NOK | see below | Request serial number |
+    | ZCSERIALRES  | 53    | -    | X          | OK, NOK          | see below | Return serial number |
+    | ZCSERIALCFG  | 54    | X    | -          | OK, NOK          | see below | Configure serial number |
 
 MSGDATA for MSGCODE:
 
