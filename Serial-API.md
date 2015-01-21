@@ -1,47 +1,60 @@
 ## Purpose
 Every Meshwork layer has its own serial API, which ensures modularity, so that only subset of features can be used both via local code and via serial.
 
-### L3 Serial API
+## L3 Serial API
 To improve robustness and ensure simplicity of implementation the L3 Serial API is purely request-response based. The node (MCU) side never sends any unsolicited messages. All messages are sent as a response to a command sent by the host. Below is a list of commands and possible responses.
 
 General command format:
 
-    SEQ | LEN | MSG
-    MSG = MSGCODE | MSGDATA
+    LEN | SEQ | MSG
+    MSG = CODE | SUBCODE | <MSGDATA>
 
 Note: the table below is really a Markdown code, which rendered nice originally, but recently GitHub changed the table renderer, which messes it up entirely. I decided to keep most of the original Markdown code this way as it is still somewhat readable, until I find a way to stylize the Markdown version.
 
-Command table:
+CODE denotes a serial module identifier. Currently, two such modules are available:
 
-    | MSGCODE            | Value | Host | Node | Response   | MSGDATA   | Description |
+    NetworkSerial: CODE = 0
+    ZeroConfSerial: CODE = 1
+
+SUBCODE denotes a concrete module operation.
+
+#### Common codes and commands for all modules
+
+    | SUBCODE            | Value | Host | Node | Response   | MSGDATA   | Description |
     | :----------------- | :---: | :--: | :--: | :--------- | :-------- | :---------- |
     | OK                 | 0     | X    | X    | -          | -         | Previous message handled OK |
     | NOK                | 1     | X    | X    | -          | ERRORCODE | Previous message handled with error |
     | UNKNOWN            | 2     | X    | X    | -          | -         | Unsupported or unknown message command |
-    | INTERNAL           | 3     | -    | X    | -          | -         | Indicates an internal message |
-    | CFGBASIC           | 10    | X    | -    | OK, NOK    | see below | Configure basic settings |
-    | CFGNWK             | 11    | X    | -    | OK, NOK    | see below | Configure node's network |
-    | RFINIT             | 20    | X    | -    | OK, NOK    | -         | Initialize RF chip |
-    | RFDEINIT           | 21    | X    | -    | OK, NOK    | -         | Deinitialize RF chip |
-    | RFRECV             | 22    | -    | X    | RFRECVACK,
+
+#### Command table for NetworkSerial
+
+    | SUBCODE            | Value | Host | Node | Response   | MSGDATA   | Description |
+    | :----------------- | :---: | :--: | :--: | :--------- | :-------- | :---------- |
+    | INTERNAL           | 32    | -    | X    | -          | -         | Indicates an internal message |
+    | CFGBASIC           | 41    | X    | -    | OK, NOK    | see below | Configure basic settings |
+    | CFGNWK             | 42    | X    | -    | OK, NOK    | see below | Configure node's network |
+    | RFINIT             | 43    | X    | -    | OK, NOK    | -         | Initialize RF chip |
+    | RFDEINIT           | 44    | X    | -    | OK, NOK    | -         | Deinitialize RF chip |
+    | RFRECV             | 45    | -    | X    | RFRECVACK,
                                                RFROUTEFOUND | see below | Returns a received message |
-    | RFRECVACK          | 23    | X    | -    | OK, NOK    | see below | Complete received message with ACK |
-    | RFSTARTRECV        | 24    | X    | -    | NOK,
+    | RFRECVACK          | 46    | X    | -    | OK, NOK    | see below | Complete received message with ACK |
+    | RFSTARTRECV        | 47    | X    | -    | NOK,
                                                  RFRECV,
                                      OK_MESSAGE_INTERNAL    | see below | Waits for a message to be received |
-    | RFSEND             | 25    | X    | -    | NOK,
+    | RFSEND             | 48    | X    | -    | NOK,
                             RFROUTEFAILED, RFGETROUTECOUNT,
                                       RFGETROUTE, RFSENDACK | see below | Sends a singlecast message |
-    | RFSENDACK          | 26    | -    | X    | OK, NOK    | see below | Returns an ACK from a signglecast |
-    | RFBCAST            | 27    | X    | -    | OK, NOK    | see below | Sends a broadcast message |
-    | RFROUTEFOUND       | 28    | -    | X    | -          | see below | Notifies that a route has been found |
-    | RFROUTEFAILED	     | 29    | -    | X    | -          | see below | Notifies that a route has failed |
-    | RFGETROUTECOUNT    | 30    | -    | X    |
+    | RFSENDACK          | 49    | -    | X    | OK, NOK    | see below | Returns an ACK from a signglecast |
+    | RFBCAST            | 50    | X    | -    | OK, NOK    | see below | Sends a broadcast message |
+    | CFGREQUEST         | 51    | -    | X    | -          | -         | Notifies the Host that the Node is ready to accept configuration or commands |
+    | RFROUTEFOUND       | 52    | -    | X    | -          | see below | Notifies that a route has been found |
+    | RFROUTEFAILED	 | 53    | -    | X    | -          | see below | Notifies that a route has failed |
+    | RFGETROUTECOUNT    | 54    | -    | X    |
                                          RFGETROUTECOUNTRES | see below | Asks for available route count to node X |
-    | RFGETROUTECOUNTRES | 31    | X    | -    | -          | see below | Returns available route count to node X |
-    | RFGETROUTE         | 32    | -    | X    | NOK,
+    | RFGETROUTECOUNTRES | 55    | X    | -    | -          | see below | Returns available route count to node X |
+    | RFGETROUTE         | 56    | -    | X    | NOK,
                                               RFGETROUTERES | see below | Gets routes R to node X |
-    | RFGETROUTERES      | 33    | X    | -    | -          | see below | Returns route R to node X |
+    | RFGETROUTERES      | 57    | X    | -    | -          | see below | Returns route R to node X |
 
 MSGDATA for MSGCODE:
 
@@ -55,6 +68,7 @@ MSGDATA for MSGCODE:
     RFSEND = DST | PORT | DATALEN | DATA
     RFSENDACK = DATALEN | DATA
     RFBCAST = PORT | DATALEN | DATA
+    CFGREQUEST = <none>
     RFROUTEFOUND = HOPCOUNT | SRC | <list of HOPs> | DST
     RFROUTEFAILED = HOPCOUNT | SRC | <list of HOPs> | DST
     RFGETROUTECOUNT = DST
@@ -76,20 +90,14 @@ Some disadvantages:
 * Possibly requires some extra components; e.g. in case of IR UART we need IR LED + PIN diode, or IR LED + phototransistor
 * Assumes that multicontroller synchronization is done elsewhere, which is an oversimplification
 
-General command format (same as L3 Serial API):
-
-    SEQ | LEN | MSG
-    MSG = MSGCODE | MSGDATA
+This is a module for the L3 Serial API with CODE = 1.
 
 Note: the table below is really a Markdown code, which rendered nice originally, but recently GitHub changed the table renderer, which messes it up entirely. I decided to keep most of the original Markdown code this way as it is still somewhat readable, until I find a way to stylize the Markdown version.
 
-Command table:
+### Command table for ZeroConfSerial
 
-    | MSGCODE      | Value | Host | Node       | Response         | MSGDATA   | Description |
+    | SUBCODE      | Value | Host | Node       | Response         | MSGDATA   | Description |
     | :----------- | :---: | :--: | :--------: | :--------------- | :-------- | :---------- |
-    | OK           | 0     | X    | X          | -                | -         | Previous message handled OK |
-    | NOK          | 1     | X    | X          | -                | ERRORCODE | Previous message handled with error |
-    | UNKNOWN      | 2     | X    | X          | -                | -         | Unsupported or unknown message command |
     | ZCINIT       | 48    | X    | -          | OK, NOK          | -         | Put slave into ZeroConf Initialization state |
     | ZCDEINIT     | 49    | X    | -          | OK, NOK          | -         | Finish ZeroConf Initialization and return to normal mode |
     | ZCDEVREQ     | 50    | X    | -          | ZCDEVRES, NOK    | -         | Request device configuration flags identification |
