@@ -73,7 +73,7 @@ Payload structure:
 
 In the below example we have Src ID 0x01 and Dst ID 0x05 exchanging one message and one ACK:
 
-![Direct](../blob/master/Documentation/Wiki/ProtocolLayers/Direct_01.png?raw=true)
+![Direct](../blob/master/Documentation/Wiki/ProtocolLayers/L3_Direct.png?raw=true)
 
     (1) Singlecast:
     0xCO5A | 0x05 | 0x00 | Direct | L3 Payload
@@ -87,7 +87,7 @@ In the below example we have Src ID 0x01 and Dst ID 0x05 exchanging one message 
 
 A routed message and ACK follows with one intermediate node with ID 0x02:
 
-![Routed](../blob/master/Documentation/Wiki/ProtocolLayers/Routed_01.png?raw=true)
+![Routed](../blob/master/Documentation/Wiki/ProtocolLayers/L3_Routed.png?raw=true)
 
     (1) Singlecast:
     0xC05A | 0x02 | 0x00 | Routed | 1 | 0x01 | 0x02 | 0x05 | 0 | L3 Payload
@@ -110,7 +110,7 @@ A routed message and ACK follows with one intermediate node with ID 0x02:
 
 Example of flood delivery:
 
-![Flood](../blob/master/Documentation/Wiki/ProtocolLayers/Flood_01.png?raw=true)
+![Flood](../blob/master/Documentation/Wiki/ProtocolLayers/L3_Flood.png?raw=true)
 
     (1) Broadcast:
     0xC05A | 0x00 | 0x00 | Flood | 0 | 0x01 | 0x05 | L3 Payload
