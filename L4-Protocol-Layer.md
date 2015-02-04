@@ -1,5 +1,3 @@
-# L4 Protocol Layer
-
 Work in progress!
 
 ## L4: Network Management Layer
