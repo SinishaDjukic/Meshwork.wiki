@@ -20,12 +20,14 @@
 * Returning ACK payload, including empty NOP
 * Routed and Flood mode on NRF24L01+ with three nodes
 * L3 Serial Router Java library
+* Low-power design and sketches implemented in examples (e.g. Ex_Beacon). Power consumption during deep sleep on Pro Mini is ~20 uA. HW modifications and setup: removed PWR LED, removed voltage regulator, wakeup every 60s, read DS18B20 temperature, read bandgap voltage (powered by 3.7 LiPo)
 
 ### In Progress
 * Ensure L3 NetworkSerial and L3 ZeroConf node-side implementation reads out the full message length before replying and before further message processing
 * Implement L3 ZeroConf Serial for controller and slave
 * Implement PC Host UI for L3 ZeroConf Serial API
-* Add demonstration sketches with high MW_DELAY_FACTOR and multiple LEDs to visualize the traffic
+* Test sketches with high MW_DELAY_FACTOR and multiple LEDs to visualize the traffic via multiple routers
+* Implement test for RouteCachePersistent
 * Test RAM and EEPROM route caches in practice
 * Improve serial disconnection and error robustness (implement serial communication init/reinit based on a marker byte sequence, e.g. 32 bytes 0x00)
 
@@ -33,18 +35,16 @@
 #### High Prio
 * Test Flood mode on NRF24L01+ with 5 nodes
 * Test Broadcast on NRF24L01+ with 5 nodes
-* Finalize low-power design, sketches and recommendations
-* Implement test for RouteCachePersistent
 * Allow service discovery based on Flood Dst ID 0xFF and ability to handle such an ACK by the sender (Flood Dst ID would be different than the Routed Dst ID in the ACK)
 * Continue Network Management Layer (L4) design and implementation
-* Sample sketch, which loads initial configuration from EEPROM (can be written to e.g. via TSB bootloader)
+* Sample sketch, which loads initial configuration from EEPROM (can be written to via e.g. TSB bootloader)
 
 #### Medium Prio
 * Test TSB bootloader, which allows for easy mass-flashing and mass-configuration of nodes
 * Design Device Monitor service discovery on a dedicated system port
 * Implement Device Monitor node discovery and reporting in slave nodes
 * Test with other RF chips (TI CC1101, RF Link Kits)
-* Low-power sketch battery testing (goal: less than 5uA @ 3V cell)
+* Test various HW mods to achieve less than 5uA on 3.7 LiPo during deep sleep
 * Code footprint reduction (besides removing logs)
 
 #### Low Prio
@@ -53,7 +53,6 @@
 * Cleanup TODOs in the code
 * Improve and cleanup traces
 * Improve documentation and comments
-* Add more example sketches (minimalistic sender, low-power wakeup sketch, etc.)
 * Sanity checks for message and structure lengths
 * Implement PC Host UI for L4 ControllerBaseSerial API
 * Implement PC Host UI for L4 SlaveBaseSerial API
