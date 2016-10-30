@@ -56,13 +56,13 @@ Status:
  - Processed. MCFLAG must be low, since no further response is expected
   - Data: N/A
  - Invalid. MCFLAG must be low, since no further response is expected
- -- Data: N/A
+  - Data: N/A
  - Forbidden. MCFLAG must be low, since no further response is expected
- -- Data: N/A
+  - Data: N/A
  - Scheduled: scheduled for processing. MCFLAG must be high, as the sender should expect a response
- -- Data: approx. millis (16-bit) after which the message will be processed
+  - Data: approx. millis (16-bit) after which the message will be processed
  - Not supported. MCFLAG must be low, since no further response is expected <<< TODO
- -- Data: N/A
+  - Data: N/A
  
 ## PROPERTY Commands
 
