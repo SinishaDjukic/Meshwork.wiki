@@ -18,7 +18,6 @@ Command ID notes:
  - For the Meshwork-defined commands, the METAFLAG is only valid for PROPERTY_GET and PROPERTY_REP commands. Its usage elsewhere must result in ACK(Invalid)
  - Command ID values [0-31] are reserved for Meshwork.
 
-
 # L7 Payload Commands
 Only the following commands are defined by Meshwork. Custom commands can be added and handled by subclasses, as long as they reside outside of the Meshwork-reserved command range.
 
@@ -89,9 +88,6 @@ Status:
 | 3    | <Endpoint>      | Endpoint number                  |
 | 4-N  | <Data>          | Endpoint type/subtype-specific data |
 
-
-
-
 ## META Commands
 
 Note that Cluster=0xFF and Endpoint=0xFF are reserved.
@@ -103,8 +99,8 @@ Note that Cluster=0xFF and Endpoint=0xFF are reserved.
 | 2    | <Flags>          | Additional request flags        |
 
 Flags:
-	7b: Return information for all Endpoints (only if 0b set). Each META_CLUSTER_REP will be followed by META_ENDPOINT_REP for all contained endpoints
-	6b: Return information for all Clusters. META_DEVICE_REP will be followed by META_CLUSTER_REP for all contained clusters
+    7b: Return information for all Endpoints (only if 0b set). Each META_CLUSTER_REP will be followed by META_ENDPOINT_REP for all contained endpoints
+    6b: Return information for all Clusters. META_DEVICE_REP will be followed by META_CLUSTER_REP for all contained clusters
 	0-5b: Reserved/ignored
 
 ### META_DEVICE_REP Command
@@ -118,7 +114,6 @@ Flags:
 
 MCFLAG must be set for all but the last message in the series if META_DEVICE_GET has Flags 7b and/or 6b set.
 
-
 ### META_CLUSTER_GET Command
 | Byte | Parameter        | Description                      |
 | 0    | <Command Seq>    | Command sequence number          |
@@ -127,12 +122,12 @@ MCFLAG must be set for all but the last message in the series if META_DEVICE_GET
 | 3    | <Cluster>        | Cluster number                   |
 
 Cluster:
-	0xFF: Return information for all Clusters. META_DEVICE_REP will be followed by META_CLUSTER_REP for all contained clusters. Flag 6b must be set
+    0xFF: Return information for all Clusters. META_DEVICE_REP will be followed by META_CLUSTER_REP for all contained clusters. Flag 6b must be set
     0x00-0xFE: A valid cluster number
 Flags:
-	7b: Return information for all Endpoints (only if 0b set). Each META_CLUSTER_REP will be followed by META_ENDPOINT_REP for all contained endpoints
-	6b: Return information for all Clusters
-	0-6b: Reserved/ignored
+    7b: Return information for all Endpoints (only if 0b set). Each META_CLUSTER_REP will be followed by META_ENDPOINT_REP for all contained endpoints
+    6b: Return information for all Clusters
+    0-6b: Reserved/ignored
 
 ### META_CLUSTER_REP Command
 | Byte | Parameter        | Description                      |
@@ -145,7 +140,6 @@ Flags:
 
 MCFLAG must be set for all but the last message in the series if META_CLUSTER_REP has Flags 7b and/or 6b set.
 
-
 ### META_ENDPOINT_GET Command
 | Byte | Parameter        | Description                      |
 | 0    | <Command Seq>    | Command sequence number          |
@@ -157,8 +151,8 @@ MCFLAG must be set for all but the last message in the series if META_CLUSTER_RE
 Cluster:
     0x00-0xFE: A valid cluster number
 Flags:
-	7b: Return information for all Endpoints (only if 0b set)
-	0-6b: Reserved/ignored
+    7b: Return information for all Endpoints (only if 0b set)
+    0-6b: Reserved/ignored
 
 ### META_ENDPOINT_REP Command
 | Byte | Parameter        | Description                      |
