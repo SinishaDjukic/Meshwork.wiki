@@ -54,7 +54,7 @@ The reason why these are not required is to reduce the code size in wall-gardene
 
 Status:
  - Processed. MCFLAG must be low, since no further response is expected
- -- Data: N/A
+  - Data: N/A
  - Invalid. MCFLAG must be low, since no further response is expected
  -- Data: N/A
  - Forbidden. MCFLAG must be low, since no further response is expected
