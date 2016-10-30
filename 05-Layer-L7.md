@@ -3,6 +3,7 @@ The reserved message port for L7 Meshwork layer is 0x66 (102 dec).
 
 # L7 Payload Structure
 | Byte | Parameter       | Description                      |
+| ---- | --------------- | -------------------------------- |
 | 0    | <Command Seq>   | Command sequence number          |
 | 1    | <Command ID>    | Command identifier               |
 | 2-N  | <Data>          | Command-specific data            |
@@ -46,6 +47,7 @@ The reason why these are not required is to reduce the code size in wall-gardene
 
 ### ACK Command
 | Byte | Parameter       | Description                      |
+| ---- | --------------- | -------------------------------- |
 | 0    | <Command Seq>   | Command sequence number          |
 | 1    | ACK             | Message acknowledge              |
 | 2    | <Status>        | Message status                   |
@@ -67,6 +69,7 @@ Status:
 
 ### PROPERTY_GET Command
 | Byte | Parameter       | Description                      |
+| ---- | --------------- | -------------------------------- |
 | 0    | <Command Seq>   | Command sequence number          |
 | 1    | PROPERTY_GET    | Get a property value             |
 | 2    | <Cluster>       | Cluster number                   |
@@ -74,6 +77,7 @@ Status:
 
 ### PROPERTY_REP Command
 | Byte | Parameter       | Description                      |
+| ---- | --------------- | -------------------------------- |
 | 0    | <Command Seq>   | Command sequence number          |
 | 1    | PROPERTY_REP    | Report a property value          |
 | 2    | <Cluster>       | Cluster number                   |
@@ -82,6 +86,7 @@ Status:
 
 ### PROPERTY_SET Command
 | Byte | Parameter       | Description                      |
+| ---- | --------------- | -------------------------------- |
 | 0    | <Command Seq>   | Command sequence number          |
 | 1    | PROPERTY_SET    | Set a property value             |
 | 2    | <Cluster>       | Cluster number                   |
@@ -94,6 +99,7 @@ Note that Cluster=0xFF and Endpoint=0xFF are reserved.
 
 ### META_DEVICE_GET Command
 | Byte | Parameter        | Description                     |
+| ---- | --------------- | -------------------------------- |
 | 0    | <Command Seq>    | Command sequence number         |
 | 1    | META_DEVICE_GET  | Device metadata information     |
 | 2    | <Flags>          | Additional request flags        |
@@ -105,6 +111,7 @@ Flags:
 
 ### META_DEVICE_REP Command
 | Byte | Parameter        | Description                      |
+| ---- | ---------------- | -------------------------------- |
 | 0    | <Command Seq>    | Command sequence number          |
 | 1    | META_DEVICE_REP  | Report device metadata information |
 | 2    | <Type>           | Device type                      |
@@ -116,6 +123,7 @@ MCFLAG must be set for all but the last message in the series if META_DEVICE_GET
 
 ### META_CLUSTER_GET Command
 | Byte | Parameter        | Description                      |
+| ---- | ---------------- | -------------------------------- |
 | 0    | <Command Seq>    | Command sequence number          |
 | 1    | META_CLUSTER_GET | Required metadata information    |
 | 2    | <Flags>          | Additional request flags         |
@@ -131,6 +139,7 @@ Flags:
 
 ### META_CLUSTER_REP Command
 | Byte | Parameter        | Description                      |
+| ---- | ---------------- | -------------------------------- |
 | 0    | <Command Seq>    | Command sequence number          |
 | 1    | META_CLUSTER_REP | Report metadata information      |
 | 2    | <Cluster>        | Cluster number                  |
@@ -142,6 +151,7 @@ MCFLAG must be set for all but the last message in the series if META_CLUSTER_RE
 
 ### META_ENDPOINT_GET Command
 | Byte | Parameter        | Description                      |
+| ---- | ---------------- | -------------------------------- |
 | 0    | <Command Seq>    | Command sequence number          |
 | 1    | META_ENDPOINT_GET | Required metadata information    |
 | 2    | <Flags>          | Additional request flags         |
@@ -156,6 +166,7 @@ Flags:
 
 ### META_ENDPOINT_REP Command
 | Byte | Parameter        | Description                      |
+| ---- | ---------------- | -------------------------------- |
 | 0    | <Command Seq>    | Command sequence number          |
 | 1    | META_ENDPOINT_REP | Report metadata information      |
 | 2    | <Cluster>        | Cluster number                  |
