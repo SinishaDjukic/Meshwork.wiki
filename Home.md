@@ -11,7 +11,7 @@ For detailed project design visit the page about the respective protocol layers 
 ### Status
 Detailed project status, accomplishments and a TODO list is tracked in the [[Status|Status]] page.
 
-[Travis CI build status](https://travis-ci.org/SinishaDjukic/Meshwork) ![https://travis-ci.org/SinishaDjukic/Meshwork.svg?branch=master]
+[Travis CI build status](https://travis-ci.org/SinishaDjukic/Meshwork) !(https://travis-ci.org/SinishaDjukic/Meshwork.svg?branch=master)
 
 ### Getting Started
 For detailed instructions on how to build the project, software and hardware dependencies visit the [[Getting Started|Getting Started]] page.
